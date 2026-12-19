@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:5600/api/pdf"
+    baseURL: "https://pdf-editor-2dhh.onrender.com/api/pdf"
 });
 
 // Upload PDF
