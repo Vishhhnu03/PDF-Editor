@@ -38,7 +38,7 @@ function PDFList({ pdfs, onPreview, onDelete, onEdit, deletingFile }) {
                         <div className="pdf-card-actions">
                             <button
                                 className="primary-button"
-                                onClick={() => onPreview(pdf.filename)}
+                                onClick={() => onPreview(pdf)}
                             >
                                 Preview
                             </button>
