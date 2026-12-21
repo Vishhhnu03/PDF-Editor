@@ -23,10 +23,6 @@ function PDFViewer({ filename, onClose }) {
         const loadPDF = async () => {
             try {
                 const pdfUrl = getPDFUrl(filename);
-
-                console.log("Filename:", filename);
-                console.log("PDF URL:", pdfUrl);
-
                 loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
                 const pdf = await loadingTask.promise;
 
@@ -36,12 +32,10 @@ function PDFViewer({ filename, onClose }) {
                 setTotalPages(pdf.numPages);
 
             } catch (err) {
-                console.error("PDF LOAD ERROR:", err);
-                console.error("Filename:", filename);
-                console.error("PDF URL:", getPDFUrl(filename));
+                console.error("PDF loading failed:", err);
 
                 if (isActive) {
-                    setError(err.message || "Unable to load PDF");
+                    setError("Unable to load PDF");
                 }
             }
         };
