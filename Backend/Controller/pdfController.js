@@ -50,7 +50,7 @@ const getPDF = (req, res) => {
         res.sendFile(filePath, (err) => {
             if (err && !res.headersSent) {
                 res.status(404).json({
-                    success: true,
+                    success: false,
                     message: "PDF not found"
                 });
             }

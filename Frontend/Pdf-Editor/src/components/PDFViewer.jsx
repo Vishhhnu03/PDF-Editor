@@ -16,44 +16,51 @@ function PDFViewer({ filename, onClose }) {
     const [scale, setScale] = useState(1.2);
     const [error, setError] = useState("");
 
-   useEffect(() => {
-    let isActive = true;
-    let loadingTask;
+    useEffect(() => {
+        let isActive = true;
+        let loadingTask;
 
-    const loadPDF = async () => {
-        try {
-            loadingTask = pdfjsLib.getDocument(getPDFUrl(filename));
+        const loadPDF = async () => {
+            try {
+                const pdfUrl = getPDFUrl(filename);
 
-            const pdf = await loadingTask.promise;
+                console.log("Filename:", filename);
+                console.log("PDF URL:", pdfUrl);
 
-            if (!isActive) return;
+                loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
+                const pdf = await loadingTask.promise;
 
-            pdfRef.current = pdf;
-            setTotalPages(pdf.numPages);
+                if (!isActive) return;
 
-        } catch (err) {
-            if (isActive) {
-                console.error(err);
-                setError("Unable to load PDF");
+                pdfRef.current = pdf;
+                setTotalPages(pdf.numPages);
+
+            } catch (err) {
+                console.error("PDF LOAD ERROR:", err);
+                console.error("Filename:", filename);
+                console.error("PDF URL:", getPDFUrl(filename));
+
+                if (isActive) {
+                    setError(err.message || "Unable to load PDF");
+                }
             }
-        }
-    };
+        };
 
-    if (filename) {
-        loadPDF();
-    }
-
-    return () => {
-        isActive = false;
-
-        if (loadingTask) {
-            loadingTask.destroy().catch(() => {});
+        if (filename) {
+            loadPDF();
         }
 
-        pdfRef.current = null;
-    };
+        return () => {
+            isActive = false;
 
-}, [filename]);
+            if (loadingTask) {
+                loadingTask.destroy().catch(() => { });
+            }
+
+            pdfRef.current = null;
+        };
+
+    }, [filename]);
     useEffect(() => {
         let isActive = true;
 
